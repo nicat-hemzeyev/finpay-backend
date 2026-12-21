@@ -3,13 +3,18 @@ package az.company.finpay.service;
 import az.company.finpay.dto.request.ChangeUserPasswordRequest;
 import az.company.finpay.dto.request.CreateUserRequest;
 import az.company.finpay.dto.request.UpdateUserRequest;
-import az.company.finpay.dto.response.UserAllResponse;
+import az.company.finpay.dto.response.AllUserResponse;
+import az.company.finpay.dto.response.PageResponse;
 import az.company.finpay.dto.response.UserSummaryResponse;
 import az.company.finpay.entity.UserEntity;
 import az.company.finpay.exception.user.InvalidChangePasswordException;
 import az.company.finpay.exception.user.UserNotFoundException;
 import az.company.finpay.mapper.UserMapper;
 import az.company.finpay.repository.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -43,11 +48,31 @@ public class UserService {
                 .toList();
     }
 
-    public List<UserAllResponse> getAll() {
-        return repository.findAll()
+    public PageResponse<AllUserResponse> getAll(
+            int pageNumber,
+            int pageSize
+    ) {
+        Pageable pageable = PageRequest.of(
+                pageNumber,
+                pageSize,
+                Sort.by(Sort.Direction.ASC, "id")
+        );
+        Page<UserEntity> page = repository.findAll(pageable);
+
+        List<AllUserResponse> elements = page.getContent()
                 .stream()
                 .map(mapper::mapToResponse)
                 .toList();
+
+        return new PageResponse<>(
+                elements,
+                page.getNumber(),
+                page.getSize(),
+                page.getTotalElements(),
+                page.getTotalPages(),
+                page.hasNext()
+
+        );
     }
 
     public void updateProfile(UUID id, UpdateUserRequest request) {

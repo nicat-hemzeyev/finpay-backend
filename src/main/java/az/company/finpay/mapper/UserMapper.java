@@ -1,7 +1,7 @@
 package az.company.finpay.mapper;
 
 import az.company.finpay.dto.request.CreateUserRequest;
-import az.company.finpay.dto.response.UserAllResponse;
+import az.company.finpay.dto.response.AllUserResponse;
 import az.company.finpay.dto.response.UserSummaryResponse;
 import az.company.finpay.entity.UserEntity;
 import org.springframework.stereotype.Component;
@@ -17,8 +17,8 @@ public class UserMapper {
                 .build();
     }
 
-    public UserAllResponse mapToResponse(UserEntity entity) {
-        return new UserAllResponse(
+    public AllUserResponse mapToResponse(UserEntity entity) {
+        return new AllUserResponse(
                 entity.getEmail(),
                 entity.getFullName()
         );

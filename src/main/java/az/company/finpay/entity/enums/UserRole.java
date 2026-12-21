@@ -1,4 +1,4 @@
-package az.company.finpay.entity;
+package az.company.finpay.entity.enums;
 
 public enum UserRole {
     ADMIN,

@@ -3,9 +3,11 @@ package az.company.finpay.controller;
 import az.company.finpay.dto.request.ChangeUserPasswordRequest;
 import az.company.finpay.dto.request.CreateUserRequest;
 import az.company.finpay.dto.request.UpdateUserRequest;
-import az.company.finpay.dto.response.UserAllResponse;
+import az.company.finpay.dto.response.AllUserResponse;
+import az.company.finpay.dto.response.PageResponse;
 import az.company.finpay.dto.response.UserSummaryResponse;
 import az.company.finpay.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,7 +23,7 @@ public class UserController {
     }
 
     @PostMapping
-    public void create(@RequestBody CreateUserRequest request) {
+    public void create(@RequestBody @Valid CreateUserRequest request) {
         service.createUser(request);
     }
 
@@ -31,20 +33,21 @@ public class UserController {
     }
 
     @GetMapping
-    public List<UserAllResponse> getAll() {
-        return service.getAll();
+    public PageResponse<AllUserResponse> getAll(@RequestParam int pageNumber,
+                                                @RequestParam int pageSize) {
+        return service.getAll(pageNumber, pageSize);
     }
 
     @PutMapping("/{id}")
     public void updateProfile(
             @PathVariable UUID id,
-            @RequestBody UpdateUserRequest request) {
+            @RequestBody @Valid UpdateUserRequest request) {
         service.updateProfile(id, request);
     }
 
     @PatchMapping("/{id}")
     public void changePassword(@PathVariable UUID id,
-                               @RequestBody ChangeUserPasswordRequest request) {
+                               @RequestBody @Valid ChangeUserPasswordRequest request) {
         service.changePassword(id, request);
     }
 

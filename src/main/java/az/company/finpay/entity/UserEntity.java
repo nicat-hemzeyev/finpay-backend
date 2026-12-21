@@ -1,5 +1,6 @@
 package az.company.finpay.entity;
 
+import az.company.finpay.entity.enums.UserRole;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
